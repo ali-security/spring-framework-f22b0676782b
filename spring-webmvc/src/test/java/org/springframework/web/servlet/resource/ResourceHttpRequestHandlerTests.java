@@ -351,6 +351,8 @@ public class ResourceHttpRequestHandlerTests {
 		testInvalidPath("../testsecret/secret.txt", handler);
 		testInvalidPath("test/../../testsecret/secret.txt", handler);
 		testInvalidPath(":/../../testsecret/secret.txt", handler);
+		testInvalidPath("web-inf/web.xml", handler);
+		testInvalidPath("Meta-Inf/MANIFEST.MF", handler);
 
 		Resource location = new UrlResource(getClass().getResource("./test/"));
 		this.handler.setLocations(Collections.singletonList(location));
